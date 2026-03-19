@@ -1,0 +1,241 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Lora', serif;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(ellipse 80% 60% at 50% 40%, #3d1f00 0%, #1a0a00 100%);
+}
+
+/* ── Box (giữ nguyên style cũ) ─────────────────────── */
+.auth-box {
+  background: rgba(0,0,0,0.5);
+  backdrop-filter: blur(10px);
+  padding: 36px 32px 32px;
+  border-radius: 20px;
+  width: 330px;
+  text-align: center;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+}
+
+/* ── Logo & Title (giữ nguyên) ─────────────────────── */
+.logo {
+  width: 70px; height: 70px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #c8781a, #a05c10);
+  display: flex; align-items: center; justify-content: center;
+  color: #fff; font-size: 30px;
+  margin: 0 auto 14px;
+}
+
+.title {
+  font-family: 'Playfair Display', serif;
+  color: #fff;
+  font-size: 22px;
+  margin-bottom: 18px;
+}
+
+.panel-sub {
+  font-size: 11.5px;
+  color: rgba(255,255,255,0.35);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+
+/* ── Role switcher ─────────────────────────────────── */
+.role-switcher {
+  display: flex;
+  background: rgba(255,255,255,0.07);
+  border-radius: 12px;
+  padding: 4px;
+  margin-bottom: 20px;
+  gap: 4px;
+}
+
+.role-btn {
+  flex: 1;
+  padding: 9px 6px;
+  border-radius: 9px;
+  border: none;
+  background: transparent;
+  color: rgba(255,255,255,0.38);
+  font-family: 'Lora', serif;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+}
+
+.role-btn.active {
+  background: linear-gradient(135deg, #c8781a, #a05c10);
+  color: #fff;
+  box-shadow: 0 2px 10px rgba(196,122,30,0.4);
+}
+
+/* ── Panels ────────────────────────────────────────── */
+.panel        { display: none; }
+.panel.active { display: block; }
+
+/* ── Input (giữ nguyên style cũ) ──────────────────── */
+.input {
+  width: 100%;
+  padding: 12px;
+  margin: 8px 0;
+  border-radius: 10px;
+  border: none;
+  outline: none;
+  font-family: 'Lora', serif;
+  font-size: 14px;
+  color: #1c0d00;
+  background: rgba(255,255,255,0.92);
+  transition: box-shadow 0.15s ease;
+}
+
+.input:focus { box-shadow: 0 0 0 2.5px rgba(196,122,30,0.6); }
+
+select.input {
+  -webkit-appearance: none;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='7' viewBox='0 0 10 7'%3E%3Cpath fill='%23888' d='M5 7L0 0h10z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 13px center;
+  background-color: rgba(255,255,255,0.92);
+  padding-right: 32px;
+  cursor: pointer;
+}
+
+/* ── Button (giữ nguyên style cũ) ─────────────────── */
+.btn {
+  width: 100%;
+  padding: 12px;
+  margin-top: 10px;
+  border-radius: 30px;
+  border: none;
+  background: linear-gradient(135deg, #c8781a, #a05c10);
+  color: #fff;
+  font-family: 'Lora', serif;
+  font-weight: bold;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+}
+
+.btn:hover  { background: linear-gradient(135deg, #d4861e, #b06915); transform: translateY(-1px); }
+.btn:active { transform: scale(0.98); }
+
+/* ── Switch (giữ nguyên style cũ) ─────────────────── */
+.switch {
+  margin-top: 12px;
+  color: #ccc;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.switch span { color: #d4a96a; }
+
+/* ── PIN label ─────────────────────────────────────── */
+.pin-label {
+  font-size: 11px;
+  color: rgba(255,255,255,0.35);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  text-align: left;
+  margin: 16px 0 10px;
+}
+
+/* ── PIN dots ──────────────────────────────────────── */
+.pin-dots {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.pin-dot {
+  width: 46px; height: 50px;
+  border-radius: 10px;
+  background: rgba(255,255,255,0.07);
+  border: 1.5px solid rgba(255,255,255,0.13);
+  transition: all 0.15s ease;
+}
+
+.pin-dot.filled {
+  background: rgba(196,122,30,0.22);
+  border-color: #c47a1e;
+}
+
+.pin-dot.filled::after {
+  content: '●';
+  display: flex; align-items: center; justify-content: center;
+  height: 100%;
+  font-size: 14px;
+  color: #d4a96a;
+}
+
+.pin-dot.error {
+  border-color: #f87171;
+  background: rgba(239,68,68,0.15);
+  animation: pinShake 0.4s ease;
+}
+
+@keyframes pinShake {
+  0%,100% { transform: translateX(0); }
+  20%      { transform: translateX(-6px); }
+  40%      { transform: translateX(6px); }
+  60%      { transform: translateX(-4px); }
+  80%      { transform: translateX(4px); }
+}
+
+/* ── Numpad ────────────────────────────────────────── */
+.numpad {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 7px;
+}
+
+.numpad-btn {
+  padding: 13px 6px;
+  border-radius: 10px;
+  border: 1px solid rgba(255,255,255,0.09);
+  background: rgba(255,255,255,0.07);
+  color: #fff;
+  font-size: 19px;
+  font-family: 'Playfair Display', serif;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.12s ease;
+}
+
+.numpad-btn:hover  { background: rgba(255,255,255,0.13); }
+.numpad-btn:active { background: rgba(196,122,30,0.35); transform: scale(0.94); }
+
+.numpad-btn.del {
+  font-size: 15px;
+  font-family: 'Lora', serif;
+}
+
+.numpad-btn.enter {
+  background: linear-gradient(135deg, #c8781a, #a05c10);
+  border-color: transparent;
+  font-size: 15px;
+  font-family: 'Lora', serif;
+  box-shadow: 0 3px 12px rgba(196,122,30,0.35);
+}
+
+.numpad-btn.enter:hover {
+  background: linear-gradient(135deg, #d4861e, #b06915);
+}
+
+/* ── Error message ─────────────────────────────────── */
+.error-msg {
+  color: #f87171;
+  font-size: 12px;
+  min-height: 20px;
+  margin-top: 10px;
+  text-align: center;
+}

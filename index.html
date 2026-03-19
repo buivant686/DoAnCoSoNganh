@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Brew House — Quản Lý</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Lora:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ══════════════════════ SIDEBAR ══════════════════════ -->
+<aside class="sidebar">
+  <div class="sb-brand">
+    <a href="Main.html" class="sb-logo"><i class="fa-solid fa-mug-hot"></i></a>
+    <div>
+      <div class="sb-name">Brew House</div>
+      <div class="sb-sub">POS System</div>
+    </div>
+  </div>
+
+  <nav class="sb-nav">
+    <div class="sb-section">Tổng quan</div>
+    <a href="#" class="sb-link active" data-page="dashboard">
+      <i class="fa-solid fa-gauge-high"></i> Bảng Điều Khiển
+    </a>
+
+    <div class="sb-section">Vận hành</div>
+    <a href="#" class="sb-link" data-page="order">
+      <i class="fa-solid fa-plus-circle"></i> Tạo Đơn Hàng
+    </a>
+    <a href="#" class="sb-link" data-page="tables">
+      <i class="fa-solid fa-chair"></i> Quản Lý Bàn
+    </a>
+    <a href="#" class="sb-link" data-page="history">
+      <i class="fa-solid fa-receipt"></i> Lịch Sử Đơn
+      <span class="sb-badge" id="badge-pending">0</span>
+    </a>
+
+    <div class="sb-section">Quản lý</div>
+    <a href="#" class="sb-link" data-page="menu">
+      <i class="fa-solid fa-book-open"></i> Thực Đơn
+    </a>
+    <a href="#" class="sb-link" data-page="inventory">
+      <i class="fa-solid fa-boxes-stacked"></i> Kho Nguyên Liệu
+    </a>
+    <a href="#" class="sb-link" data-page="staff">
+      <i class="fa-solid fa-users"></i> Nhân Viên
+    </a>
+    <a href="#" class="sb-link" data-page="revenue">
+      <i class="fa-solid fa-chart-line"></i> Doanh Thu
+    </a>
+  </nav>
+
+  <div class="sb-footer">
+    <div class="sb-user">
+      <div class="sb-av"><i class="fa-solid fa-user"></i></div>
+      <div>
+        <div class="sb-user-name">Admin</div>
+        <div class="sb-user-role">Quản lý</div>
+      </div>
+    </div>
+    <button class="btn-logout" onclick="logout()">
+      <i class="fa-solid fa-right-from-bracket"></i> Đăng xuất
+    </button>
+  </div>
+</aside>
+
+<!-- ══════════════════════ MAIN ══════════════════════ -->
+<div class="main">
+
+  <!-- Topbar -->
+  <header class="topbar">
+    <div class="topbar-title" id="topbar-title">Bảng Điều Khiển</div>
+    <button class="tb-icon" onclick="Toast.show('Không có thông báo mới','inf')">
+      <i class="fa-solid fa-bell"></i>
+      <span class="dot"></span>
+    </button>
+    <div class="tb-date" id="tb-date"></div>
+  </header>
+
+  <main class="content">
+
+    <!-- ══════ DASHBOARD ══════ -->
+    <div id="pg-dashboard" class="page active">
+      <div class="pg-hd">
+        <div>
+          <div class="pg-title">
+            <i class="fa-solid fa-gauge-high c-caramel"></i> Bảng Điều Khiển
+          </div>
+          <div class="pg-sub">Chào mừng trở lại, Admin!</div>
+        </div>
+        <div class="pg-acts">
+          <button class="btn btn-primary" onclick="App.navigate('order')">
+            <i class="fa-solid fa-plus"></i> Tạo đơn mới
+          </button>
+        </div>
+      </div>
+
+      <!-- Stats -->
+      <div class="g4">
+        <div class="stat s1">
+          <div class="stat-lbl">Doanh thu hôm nay</div>
+          <div class="stat-val" id="d-rev">0đ</div>
+          <div class="stat-sub"><i class="fa-solid fa-arrow-trend-up"></i> Cập nhật liên tục</div>
+          <div class="stat-ico"><i class="fa-solid fa-coins"></i></div>
+        </div>
+        <div class="stat s2">
+          <div class="stat-lbl">Tổng đơn hàng</div>
+          <div class="stat-val" id="d-orders">0</div>
+          <div class="stat-sub"><i class="fa-solid fa-receipt"></i> Tất cả đơn</div>
+          <div class="stat-ico"><i class="fa-solid fa-receipt"></i></div>
+        </div>
+        <div class="stat s3">
+          <div class="stat-lbl">Món trong menu</div>
+          <div class="stat-val" id="d-items">0</div>
+          <div class="stat-sub"><i class="fa-solid fa-mug-hot"></i> Tổng món</div>
+          <div class="stat-ico"><i class="fa-solid fa-mug-hot"></i></div>
+        </div>
+        <div class="stat s4">
+          <div class="stat-lbl">NV đang làm việc</div>
+          <div class="stat-val" id="d-staff">0</div>
+          <div class="stat-sub"><i class="fa-solid fa-users"></i> Đang ca</div>
+          <div class="stat-ico"><i class="fa-solid fa-user-group"></i></div>
+        </div>
+      </div>
+
+      <!-- Charts + Top -->
+      <div class="g31">
+        <div class="card">
+          <div class="card-hd">
+            <div class="card-title"><i class="fa-solid fa-fire c-caramel"></i> Món Bán Chạy Nhất</div>
+          </div>
+          <div class="card-body" id="d-top"></div>
+        </div>
+        <div class="card">
+          <div class="card-hd">
+            <div class="card-title"><i class="fa-solid fa-clock-rotate-left c-caramel"></i> Đơn Gần Nhất</div>
+            <button class="btn btn-sm btn-primary" onclick="App.navigate('history')">Xem tất cả</button>
+          </div>
+          <div class="card-body tbl-wrap">
+            <table>
+              <thead>
+                <tr><th>Mã</th><th>Bàn</th><th>NV</th><th>Tổng</th><th>TT</th></tr>
+              </thead>
+              <tbody id="d-recent"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div><!-- /dashboard -->
+
+    <!-- ══════ ORDER BUILDER ══════ -->
+    <div id="pg-order" class="page">
+      <div class="pg-hd">
+        <div>
+          <div class="pg-title"><i class="fa-solid fa-plus-circle c-caramel"></i> Tạo Đơn Hàng</div>
+          <div class="pg-sub">Chọn bàn → chọn món → ghi chú → gửi đơn</div>
+        </div>
+      </div>
+
+      <!-- Table picker -->
+      <div class="card">
+        <div class="card-hd">
+          <div class="card-title"><i class="fa-solid fa-chair c-caramel"></i> Chọn bàn</div>
+          <span id="ob-table-label" class="badge badge-orange">Take-away</span>
+        </div>
+        <div class="card-body">
+          <div class="chips" id="ob-tables"></div>
+        </div>
+      </div>
+
+      <div class="ob-layout">
+        <!-- Left: menu -->
+        <div>
+          <!-- Search + category tabs -->
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap">
+            <div class="search" style="flex:1;min-width:150px">
+              <i class="fa-solid fa-magnifying-glass"></i>
+              <input type="text" id="ob-search" placeholder="Tìm món...">
+            </div>
+            <div class="tabs" id="ob-cat-tabs" style="margin-bottom:0">
+              <button class="tab active" data-cat="all">Tất cả</button>
+              <button class="tab" data-cat="hot"><i class="fa-solid fa-mug-hot"></i> Nóng</button>
+              <button class="tab" data-cat="cold"><i class="fa-solid fa-snowflake"></i> Lạnh</button>
+              <button class="tab" data-cat="tea"><i class="fa-solid fa-leaf"></i> Trà</button>
+              <button class="tab" data-cat="food"><i class="fa-solid fa-cookie"></i> Bánh</button>
+            </div>
+          </div>
+          <div class="om-grid" id="ob-menu"></div>
+        </div>
+
+        <!-- Right: cart -->
+        <div class="cart-panel">
+          <div class="cart-hd">
+            <span><i class="fa-solid fa-basket-shopping c-caramel"></i> Giỏ hàng</span>
+            <button class="btn btn-sm btn-outline" onclick="Cart.clear()"><i class="fa-solid fa-trash"></i></button>
+          </div>
+          <div class="cart-body" id="ob-cart-body">
+            <div class="cart-empty"><i class="fa-solid fa-basket-shopping"></i><p>Chưa có món</p></div>
+          </div>
+          <div class="cart-ft">
+            <!-- Discount -->
+            <div class="disc-row">
+              <input type="text" class="fc" id="ob-discount-code" placeholder="Mã giảm giá...">
+              <button class="btn btn-sm btn-outline" onclick="Cart.applyDiscount()">
+                <i class="fa-solid fa-tag"></i>
+              </button>
+            </div>
+            <div class="sum-row"><span>Tạm tính:</span><span id="ob-sub">0đ</span></div>
+            <div class="sum-row" style="color:var(--green)"><span>Giảm giá:</span><span id="ob-disc">—</span></div>
+            <div class="sum-row" style="font-size:15px">
+              <span class="fw-600">Tổng:</span>
+              <span class="sum-total" id="ob-total">0đ</span>
+            </div>
+            <div class="divider"></div>
+            <div class="fg" style="margin-bottom:9px">
+              <label class="fl">Nhân viên</label>
+              <select class="fc" id="ob-staff" style="font-size:12.5px;padding:7px 10px">
+                <option value="">-- Chọn --</option>
+              </select>
+            </div>
+            <div style="display:flex;gap:6px">
+              <button class="btn btn-outline btn-sm" style="flex:1" onclick="Cart.sendToBar()">
+                <i class="fa-solid fa-paper-plane"></i> Gửi pha chế
+              </button>
+              <button class="btn btn-primary btn-sm" style="flex:1" onclick="Cart.create()">
+                <i class="fa-solid fa-check"></i> Tạo đơn
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div><!-- /order -->
+
+    <!-- ══════ TABLES ══════ -->
+    <div id="pg-tables" class="page">
+      <div class="pg-hd">
+        <div>
+          <div class="pg-title"><i class="fa-solid fa-chair c-caramel"></i> Quản Lý Bàn</div>
+          <div class="pg-sub">Sơ đồ bàn theo thời gian thực</div>
+        </div>
+        <div class="pg-acts">
+          <span id="tbl-info"></span>
+          <button class="btn btn-primary" onclick="App.openAddTable()">
+            <i class="fa-solid fa-plus"></i> Thêm bàn
+          </button>
+        </div>
+      </div>
+      <div class="legend">
+        <div class="leg"><div class="leg-dot" style="background:var(--green)"></div> Trống</div>
+        <div class="leg"><div class="leg-dot" style="background:var(--orange)"></div> Có khách</div>
+        <div class="leg"><div class="leg-dot" style="background:var(--blue)"></div> Chờ TT</div>
+        <div class="leg"><div class="leg-dot" style="background:var(--red)"></div> Đặt trước</div>
+        <div class="leg"><div class="leg-dot" style="background:#6d28d9"></div> Dọn dẹp</div>
+      </div>
+      <div class="card">
+        <div class="card-body">
+          <div class="tbl-grid" id="tbl-grid"></div>
+        </div>
+      </div>
+    </div><!-- /tables -->
+
+    <!-- ══════ HISTORY ══════ -->
+    <div id="pg-history" class="page">
+      <div class="pg-hd">
+        <div>
+          <div class="pg-title"><i class="fa-solid fa-receipt c-caramel"></i> Lịch Sử Đơn Hàng</div>
+          <div class="pg-sub">Theo dõi, thanh toán và in hóa đơn</div>
+        </div>
+        <div class="pg-acts">
+          <div class="search">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" id="hi-search" placeholder="Tìm đơn hàng...">
+          </div>
+          <button class="btn btn-primary" onclick="App.navigate('order')">
+            <i class="fa-solid fa-plus"></i> Tạo đơn
+          </button>
+        </div>
+      </div>
+
+      <div class="qbar">
+        <div class="qb-item">
+          <div class="qb-lbl"><i class="fa-solid fa-hourglass-half"></i> Đang pha</div>
+          <div class="qb-val" id="hi-pending">0</div>
+        </div>
+        <div class="qb-div"></div>
+        <div class="qb-item">
+          <div class="qb-lbl"><i class="fa-solid fa-credit-card"></i> Chờ TT</div>
+          <div class="qb-val" id="hi-waiting">0</div>
+        </div>
+        <div class="qb-div"></div>
+        <div class="qb-item">
+          <div class="qb-lbl"><i class="fa-solid fa-coins"></i> Doanh thu</div>
+          <div class="qb-val" id="hi-rev">0đ</div>
+        </div>
+        <div class="qb-div"></div>
+        <div class="qb-item">
+          <div class="qb-lbl"><i class="fa-solid fa-receipt"></i> Tổng đơn</div>
+          <div class="qb-val" id="hi-total">0</div>
+        </div>
+      </div>
+
+      <div class="tabs" id="hi-tabs">
+        <button class="tab active" data-filter="all">Tất cả</button>
+        <button class="tab" data-filter="pending"><i class="fa-solid fa-hourglass-half"></i> Đang pha</button>
+        <button class="tab" data-filter="waiting"><i class="fa-solid fa-credit-card"></i> Chờ TT</button>
+        <button class="tab" data-filter="done"><i class="fa-solid fa-check"></i> Xong</button>
+        <button class="tab" data-filter="cancelled"><i class="fa-solid fa-ban"></i> Huỷ</button>
+      </div>
+
+      <div class="card">
+        <div class="card-body tbl-wrap">
+          <table>
+            <thead>
+              <tr><th>Mã</th><th>Bàn</th><th>NV</th><th>Món gọi</th><th>Giảm</th><th>Tổng</th><th>TT</th><th>Thao tác</th></tr>
+            </thead>
+            <tbody id="hi-tbody"></tbody>
+          </table>
+          <div id="hi-empty" class="empty-state" style="display:none">
+            <i class="fa-solid fa-receipt"></i><p>Không có đơn nào</p>
+          </div>
+        </div>
+      </div>
+    </div><!-- /history -->
+
+    <!-- ══════ MENU ══════ -->
+    <div id="pg-menu" class="page">
+      <div class="pg-hd">
+        <div>
+          <div class="pg-title"><i class="fa-solid fa-book-open c-caramel"></i> Thực Đơn</div>
+          <div class="pg-sub">Quản lý món, ảnh, giá và danh mục</div>
+        </div>
+        <div class="pg-acts">
+          <div class="search">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" id="menu-search" placeholder="Tìm món...">
+          </div>
+          <button class="btn btn-primary" onclick="App.openAddMenu()">
+            <i class="fa-solid fa-plus"></i> Thêm món
+          </button>
+        </div>
+      </div>
+      <div class="tabs" id="menu-tabs">
+        <button class="tab active" data-cat="all">Tất cả</button>
+        <button class="tab" data-cat="hot"><i class="fa-solid fa-mug-hot"></i> Cà phê nóng</button>
+        <button class="tab" data-cat="cold"><i class="fa-solid fa-snowflake"></i> Đồ lạnh</button>
+        <button class="tab" data-cat="tea"><i class="fa-solid fa-leaf"></i> Trà</button>
+        <button class="tab" data-cat="food"><i class="fa-solid fa-cookie"></i> Bánh ngọt</button>
+      </div>
+      <div class="menu-grid" id="menu-grid"></div>
+      <div id="menu-empty" class="empty-state" style="display:none">
+        <i class="fa-solid fa-book-open"></i><p>Không có món nào</p>
+      </div>
+    </div><!-- /menu -->
+
+    <!-- ══════ INVENTORY ══════ -->
+    <div id="pg-inventory" class="page">
+      <div class="pg-hd">
+        <div>
+          <div class="pg-title"><i class="fa-solid fa-boxes-stacked c-caramel"></i> Kho Nguyên Liệu</div>
+          <div class="pg-sub">Theo dõi tồn kho và nhập hàng</div>
+        </div>
+        <div class="pg-acts">
+          <span id="inv-alert"></span>
+          <button class="btn btn-primary" onclick="App.openAddInv()">
+            <i class="fa-solid fa-plus"></i> Thêm nguyên liệu
+          </button>
+        </div>
+      </div>
+      <div class="g2">
+        <div class="card">
+          <div class="card-hd">
+            <div class="card-title"><i class="fa-solid fa-seedling" style="color:var(--green)"></i> Nguyên Liệu Chính</div>
+          </div>
+          <div class="card-body" id="inv-main"></div>
+        </div>
+        <div class="card">
+          <div class="card-hd">
+            <div class="card-title"><i class="fa-solid fa-box c-caramel"></i> Vật Tư Tiêu Hao</div>
+          </div>
+          <div class="card-body" id="inv-supply"></div>
+        </div>
+      </div>
+    </div><!-- /inventory -->
+
+    <!-- ══════ STAFF ══════ -->
+    <div id="pg-staff" class="page">
+      <div class="pg-hd">
+        <div>
+          <div class="pg-title"><i class="fa-solid fa-users c-caramel"></i> Nhân Viên</div>
+          <div class="pg-sub">Quản lý nhân sự và ca làm việc</div>
+        </div>
+        <div class="pg-acts">
+          <div class="search">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" id="staff-search" placeholder="Tìm nhân viên...">
+          </div>
+          <button class="btn btn-primary" onclick="App.openAddStaff()">
+            <i class="fa-solid fa-plus"></i> Thêm NV
+          </button>
+        </div>
+      </div>
+      <div class="staff-grid" id="staff-grid"></div>
+      <div id="staff-empty" class="empty-state" style="display:none">
+        <i class="fa-solid fa-users"></i><p>Chưa có nhân viên</p>
+      </div>
+    </div><!-- /staff -->
+
+    <!-- ══════ REVENUE ══════ -->
+    <div id="pg-revenue" class="page">
+      <div class="pg-hd">
+        <div>
+          <div class="pg-title"><i class="fa-solid fa-chart-line c-caramel"></i> Báo Cáo Doanh Thu</div>
+          <div class="pg-sub">Thống kê tài chính</div>
+        </div>
+      </div>
+
+      <div class="rev-period-row">
+        <span class="text-muted fw-600" style="font-size:12.5px">Xem theo:</span>
+        <button class="btn btn-outline btn-sm rev-period active">Tất cả</button>
+        <button class="btn btn-outline btn-sm rev-period">Hôm nay</button>
+        <button class="btn btn-outline btn-sm rev-period">Tuần này</button>
+        <button class="btn btn-outline btn-sm rev-period">Tháng này</button>
+      </div>
+
+      <div class="g4">
+        <div class="stat s1">
+          <div class="stat-lbl">Tổng doanh thu</div>
+          <div class="stat-val" id="rev-total">0đ</div>
+          <div class="stat-sub"><i class="fa-solid fa-coins"></i> Đơn hoàn thành</div>
+          <div class="stat-ico"><i class="fa-solid fa-chart-line"></i></div>
+        </div>
+        <div class="stat s2">
+          <div class="stat-lbl">Đơn hoàn thành</div>
+          <div class="stat-val" id="rev-done">0</div>
+          <div class="stat-sub"><i class="fa-solid fa-check"></i> Đã TT</div>
+          <div class="stat-ico"><i class="fa-solid fa-receipt"></i></div>
+        </div>
+        <div class="stat s4">
+          <div class="stat-lbl">Đơn bị huỷ</div>
+          <div class="stat-val" id="rev-cancel">0</div>
+          <div class="stat-sub"><i class="fa-solid fa-ban"></i></div>
+          <div class="stat-ico"><i class="fa-solid fa-ban"></i></div>
+        </div>
+        <div class="stat s3">
+          <div class="stat-lbl">Trung bình / đơn</div>
+          <div class="stat-val" id="rev-avg">0đ</div>
+          <div class="stat-sub"><i class="fa-solid fa-calculator"></i></div>
+          <div class="stat-ico"><i class="fa-solid fa-calculator"></i></div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:16px">
+        <div class="card-hd"><div class="card-title"><i class="fa-solid fa-trophy c-caramel"></i> Bán chạy nhất</div></div>
+        <div class="card-body c-caramel fw-600" id="rev-top">—</div>
+      </div>
+
+      <div class="card">
+        <div class="card-hd"><div class="card-title"><i class="fa-solid fa-table c-caramel"></i> Chi tiết đơn hoàn thành</div></div>
+        <div class="card-body tbl-wrap">
+          <table>
+            <thead>
+              <tr><th>Mã</th><th>Giờ</th><th>Bàn</th><th>NV</th><th>Món</th><th>Giảm</th><th>Tổng</th></tr>
+            </thead>
+            <tbody id="rev-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div><!-- /revenue -->
+
+  </main>
+</div><!-- /main -->
+
+<!-- ══════════════════════ MODALS ══════════════════════ -->
+
+<!-- Bàn -->
+<div class="modal-bg" id="modal-table">
+  <div class="modal">
+    <div class="modal-hd">
+      <div class="modal-title" id="mt-modal-title">Thêm Bàn</div>
+      <button class="modal-x" onclick="Modal.close('modal-table')"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="modal-bd">
+      <input type="hidden" id="mt-id">
+      <div class="fr2">
+        <div class="fg"><label class="fl">Số bàn *</label><input type="number" class="fc" id="mt-num" min="1" placeholder="13"></div>
+        <div class="fg"><label class="fl">Sức chứa</label><input type="number" class="fc" id="mt-cap" min="1" placeholder="4"></div>
+      </div>
+      <div class="fg">
+        <label class="fl">Trạng thái</label>
+        <select class="fc" id="mt-status">
+          <option value="empty">Trống</option>
+          <option value="occupied">Có khách</option>
+          <option value="waiting">Chờ TT</option>
+          <option value="reserved">Đặt trước</option>
+          <option value="cleaning">Dọn dẹp</option>
+        </select>
+      </div>
+      <div class="fg"><label class="fl">Ghi chú</label><input type="text" class="fc" id="mt-note" placeholder="VD: Đặt lúc 15:00"></div>
+    </div>
+    <div class="modal-ft">
+      <button class="btn btn-outline" onclick="Modal.close('modal-table')">Huỷ</button>
+      <button class="btn btn-primary" onclick="App.saveTable()"><i class="fa-solid fa-floppy-disk"></i> Lưu</button>
+    </div>
+  </div>
+</div>
+
+<!-- Menu -->
+<div class="modal-bg" id="modal-menu">
+  <div class="modal">
+    <div class="modal-hd">
+      <div class="modal-title" id="mm-modal-title">Thêm Món</div>
+      <button class="modal-x" onclick="Modal.close('modal-menu')"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="modal-bd">
+      <input type="hidden" id="mm-id">
+      <div class="fg"><label class="fl">Tên món *</label><input type="text" class="fc" id="mm-name" placeholder="VD: Cà phê muối"></div>
+      <div class="fr2">
+        <div class="fg"><label class="fl">Giá (đồng) *</label><input type="number" class="fc" id="mm-price" min="0" placeholder="35000"></div>
+        <div class="fg">
+          <label class="fl">Danh mục</label>
+          <select class="fc" id="mm-cat">
+            <option value="hot">Cà phê nóng</option>
+            <option value="cold">Đồ lạnh</option>
+            <option value="tea">Trà</option>
+            <option value="food">Bánh ngọt</option>
+          </select>
+        </div>
+      </div>
+      <div class="fg"><label class="fl">Ảnh (URL Unsplash)</label><input type="text" class="fc" id="mm-img" placeholder="https://images.unsplash.com/..."></div>
+      <div class="fg"><label class="fl">Mô tả ngắn</label><input type="text" class="fc" id="mm-desc" placeholder="VD: Espresso + sữa tươi lạnh"></div>
+      <div class="fg">
+        <label class="fl">Trạng thái</label>
+        <select class="fc" id="mm-status">
+          <option value="available">Còn hàng</option>
+          <option value="low">Sắp hết</option>
+          <option value="out">Hết hàng</option>
+        </select>
+      </div>
+    </div>
+    <div class="modal-ft">
+      <button class="btn btn-outline" onclick="Modal.close('modal-menu')">Huỷ</button>
+      <button class="btn btn-primary" onclick="App.saveMenu()"><i class="fa-solid fa-floppy-disk"></i> Lưu</button>
+    </div>
+  </div>
+</div>
+
+<!-- Kho -->
+<div class="modal-bg" id="modal-inv">
+  <div class="modal">
+    <div class="modal-hd">
+      <div class="modal-title" id="mi-modal-title">Thêm Nguyên Liệu</div>
+      <button class="modal-x" onclick="Modal.close('modal-inv')"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="modal-bd">
+      <input type="hidden" id="mi-id">
+      <div class="fg"><label class="fl">Tên nguyên liệu *</label><input type="text" class="fc" id="mi-name" placeholder="VD: Cà phê arabica"></div>
+      <div class="fr2">
+        <div class="fg"><label class="fl">Số lượng</label><input type="number" class="fc" id="mi-qty" min="0" placeholder="10"></div>
+        <div class="fg"><label class="fl">Tối đa</label><input type="number" class="fc" id="mi-max" min="1" placeholder="20"></div>
+      </div>
+      <div class="fr2">
+        <div class="fg"><label class="fl">Đơn vị</label><input type="text" class="fc" id="mi-unit" placeholder="kg, lít, hộp..."></div>
+        <div class="fg">
+          <label class="fl">Loại</label>
+          <select class="fc" id="mi-type">
+            <option value="main">Nguyên liệu chính</option>
+            <option value="supply">Vật tư tiêu hao</option>
+          </select>
+        </div>
+      </div>
+    </div>
+    <div class="modal-ft">
+      <button class="btn btn-outline" onclick="Modal.close('modal-inv')">Huỷ</button>
+      <button class="btn btn-primary" onclick="App.saveInv()"><i class="fa-solid fa-floppy-disk"></i> Lưu</button>
+    </div>
+  </div>
+</div>
+
+<!-- Nhân viên -->
+<div class="modal-bg" id="modal-staff">
+  <div class="modal">
+    <div class="modal-hd">
+      <div class="modal-title" id="ms-modal-title">Thêm Nhân Viên</div>
+      <button class="modal-x" onclick="Modal.close('modal-staff')"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="modal-bd">
+      <input type="hidden" id="ms-id">
+      <div class="fr2">
+        <div class="fg"><label class="fl">Họ tên *</label><input type="text" class="fc" id="ms-name" placeholder="Nguyễn Văn A"></div>
+        <div class="fg">
+          <label class="fl">Chức vụ</label>
+          <select class="fc" id="ms-role">
+            <option>Pha chế</option><option>Phục vụ</option>
+            <option>Thu ngân</option><option>Quản lý</option>
+          </select>
+        </div>
+      </div>
+      <div class="fr2">
+        <div class="fg"><label class="fl">Điện thoại</label><input type="tel" class="fc" id="ms-phone" placeholder="0912 345 678"></div>
+        <div class="fg">
+          <label class="fl">Ca làm việc</label>
+          <select class="fc" id="ms-shift">
+            <option>Ca sáng</option><option>Ca chiều</option><option>Cả ngày</option>
+          </select>
+        </div>
+      </div>
+      <div class="fg">
+        <label class="fl">Trạng thái</label>
+        <select class="fc" id="ms-status">
+          <option value="working">Đang làm việc</option>
+          <option value="off">Nghỉ ca</option>
+        </select>
+      </div>
+    </div>
+    <div class="modal-ft">
+      <button class="btn btn-outline" onclick="Modal.close('modal-staff')">Huỷ</button>
+      <button class="btn btn-primary" onclick="App.saveStaff()"><i class="fa-solid fa-floppy-disk"></i> Lưu</button>
+    </div>
+  </div>
+</div>
+
+<!-- Hoá đơn -->
+<div class="modal-bg" id="modal-bill">
+  <div class="modal">
+    <div class="modal-hd">
+      <div class="modal-title" id="bill-title">Hoá Đơn</div>
+      <button class="modal-x" onclick="Modal.close('modal-bill')"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="modal-bd"><pre class="bill-pre" id="bill-content"></pre></div>
+    <div class="modal-ft">
+      <button class="btn btn-outline" onclick="Modal.close('modal-bill')">Đóng</button>
+      <button class="btn btn-primary" onclick="window.print()">
+        <i class="fa-solid fa-print"></i> In hoá đơn
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Xác nhận xoá -->
+<div class="modal-bg" id="modal-confirm">
+  <div class="modal" style="max-width:340px">
+    <div class="modal-bd" style="padding-top:20px">
+      <div class="conf-ico"><i class="fa-solid fa-triangle-exclamation"></i></div>
+      <div class="conf-txt">
+        <strong>Xác nhận</strong>
+        <span id="conf-msg">Bạn có chắc không?</span>
+      </div>
+    </div>
+    <div class="modal-ft">
+      <button class="btn btn-outline" onclick="Modal.close('modal-confirm')">Huỷ</button>
+      <button class="btn btn-danger" id="conf-ok"><i class="fa-solid fa-check"></i> Xác nhận</button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast container -->
+<div id="toast-wrap" class="toast-wrap"></div>
+
+<!-- ── Scripts (thứ tự quan trọng) ── -->
+<script src="data.js"></script>
+<script src="Ui.js"></script>
+<script src="App.js"></script>
+</body>
+</html>

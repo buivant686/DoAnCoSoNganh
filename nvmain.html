@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#3b1f00">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Brew House — Nhân Viên</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Lora:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="nvstyle.css">
+</head>
+<body>
+
+<!-- ══════════════════════ LOGIN ══════════════════════ -->
+<div id="login-screen">
+  <div class="login-logo"><i class="fa-solid fa-mug-hot"></i></div>
+  <div class="login-title">Brew House</div>
+  <div class="login-sub">DANG NHAP NHAN VIEN</div>
+
+  <div class="login-box">
+    <div class="login-label">Chon ten cua ban</div>
+    <select class="login-select" id="login-staff-select">
+      <option value="">-- Chon nhan vien --</option>
+    </select>
+
+    <div class="login-label">Nhap PIN (4 so cuoi SDT)</div>
+    <div class="pin-row">
+      <div class="pin-dot" id="pin-0"></div>
+      <div class="pin-dot" id="pin-1"></div>
+      <div class="pin-dot" id="pin-2"></div>
+      <div class="pin-dot" id="pin-3"></div>
+    </div>
+
+    <div class="numpad">
+      <button class="numpad-btn" onclick="Login.press(1)">1</button>
+      <button class="numpad-btn" onclick="Login.press(2)">2</button>
+      <button class="numpad-btn" onclick="Login.press(3)">3</button>
+      <button class="numpad-btn" onclick="Login.press(4)">4</button>
+      <button class="numpad-btn" onclick="Login.press(5)">5</button>
+      <button class="numpad-btn" onclick="Login.press(6)">6</button>
+      <button class="numpad-btn" onclick="Login.press(7)">7</button>
+      <button class="numpad-btn" onclick="Login.press(8)">8</button>
+      <button class="numpad-btn" onclick="Login.press(9)">9</button>
+      <button class="numpad-btn del" onclick="Login.del()"><i class="fa-solid fa-delete-left"></i></button>
+      <button class="numpad-btn" onclick="Login.press(0)">0</button>
+      <button class="numpad-btn enter" onclick="Login._tryLogin()"><i class="fa-solid fa-arrow-right"></i></button>
+    </div>
+
+    <div class="login-error" id="login-error"></div>
+  </div>
+</div>
+
+<!-- ══════════════════════ APP ══════════════════════ -->
+
+<!-- Topbar -->
+<header class="topbar">
+  <div class="topbar-brand">
+    <div class="topbar-logo"><i class="fa-solid fa-mug-hot"></i></div>
+    <div>
+      <div class="topbar-name" id="tb-staff-name">Nhan vien</div>
+      <div class="topbar-sub" id="tb-staff-role">Brew House</div>
+    </div>
+  </div>
+  <div class="topbar-right">
+    <div class="topbar-date" id="tb-date"></div>
+  </div>
+</header>
+
+<!-- Main -->
+<main class="main">
+
+  <!-- ══ TAB: TẠO ĐƠN ══ -->
+  <div id="pg-order" class="page">
+
+    <!-- Table picker -->
+    <div class="sec-hd">
+      <div class="sec-title">
+        <i class="fa-solid fa-chair c-caramel"></i> Chon Ban
+      </div>
+    </div>
+    <div class="chips" id="order-tables" style="margin-bottom:16px"></div>
+
+    <!-- Category tabs + search -->
+    <div class="tabs" id="order-cat-tabs">
+      <button class="tab active" data-cat="all">Tat ca</button>
+      <button class="tab" data-cat="hot"><i class="fa-solid fa-mug-hot"></i> Nong</button>
+      <button class="tab" data-cat="cold"><i class="fa-solid fa-snowflake"></i> Lanh</button>
+      <button class="tab" data-cat="tea"><i class="fa-solid fa-leaf"></i> Tra</button>
+      <button class="tab" data-cat="food"><i class="fa-solid fa-cookie"></i> Banh</button>
+    </div>
+
+    <div class="search">
+      <i class="fa-solid fa-magnifying-glass"></i>
+      <input type="text" id="order-search" placeholder="Tim mon...">
+    </div>
+
+    <!-- Menu grid -->
+    <div class="om-grid" id="order-menu"></div>
+  </div><!-- /order -->
+
+  <!-- ══ TAB: THỰC ĐƠN ══ -->
+  <div id="pg-menu" class="page">
+    <div class="sec-hd">
+      <div class="sec-title">
+        <i class="fa-solid fa-book-open c-caramel"></i> Thuc Don
+      </div>
+      <div class="sec-sub">Xem gia va tinh trang mon</div>
+    </div>
+
+    <div class="tabs" id="menu-cat-tabs">
+      <button class="tab active" data-cat="all">Tat ca</button>
+      <button class="tab" data-cat="hot"><i class="fa-solid fa-mug-hot"></i> Ca phe nong</button>
+      <button class="tab" data-cat="cold"><i class="fa-solid fa-snowflake"></i> Do lanh</button>
+      <button class="tab" data-cat="tea"><i class="fa-solid fa-leaf"></i> Tra</button>
+      <button class="tab" data-cat="food"><i class="fa-solid fa-cookie"></i> Banh</button>
+    </div>
+
+    <div class="search">
+      <i class="fa-solid fa-magnifying-glass"></i>
+      <input type="text" id="menu-search" placeholder="Tim mon...">
+    </div>
+
+    <div class="menu-view-grid" id="menu-view-grid"></div>
+  </div><!-- /menu -->
+
+  <!-- ══ TAB: ĐƠN HÔM NAY ══ -->
+  <div id="pg-orders" class="page">
+    <div class="sec-hd">
+      <div class="sec-title">
+        <i class="fa-solid fa-receipt c-caramel"></i> Don Hang Hom Nay
+      </div>
+      <div class="sec-sub">Don cua toi va cua toan ca</div>
+    </div>
+
+    <!-- Mini stats -->
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:14px">
+      <div class="card" style="margin-bottom:0">
+        <div class="card-body" style="padding:10px 12px;text-align:center">
+          <div style="font-size:10px;color:var(--muted);margin-bottom:2px">Don cua toi</div>
+          <div style="font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:var(--roast)" id="orders-my-count">0</div>
+        </div>
+      </div>
+      <div class="card" style="margin-bottom:0">
+        <div class="card-body" style="padding:10px 12px;text-align:center">
+          <div style="font-size:10px;color:var(--muted);margin-bottom:2px">Doanh thu</div>
+          <div style="font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:var(--caramel)" id="orders-my-rev">0d</div>
+        </div>
+      </div>
+      <div class="card" style="margin-bottom:0">
+        <div class="card-body" style="padding:10px 12px;text-align:center">
+          <div style="font-size:10px;color:var(--muted);margin-bottom:2px">Tong ca</div>
+          <div style="font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:var(--roast)" id="orders-total">0</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="orders-list"></div>
+  </div><!-- /orders -->
+
+  <!-- ══ TAB: TÔI ══ -->
+  <div id="pg-profile" class="page">
+
+    <!-- Hero card -->
+    <div class="profile-hero">
+      <div class="profile-av" id="profile-av">NV</div>
+      <div>
+        <div class="profile-name" id="profile-name">Nhan vien</div>
+        <div class="profile-role" id="profile-role">Chuc vu</div>
+        <div class="profile-shift" id="profile-shift">Ca lam</div>
+        <div class="profile-status" id="profile-status"></div>
+      </div>
+    </div>
+
+    <!-- Thông tin cá nhân (readonly) -->
+    <div class="card">
+      <div class="card-hd">
+        <div class="card-title"><i class="fa-solid fa-id-card c-caramel"></i> Thong Tin Ca Nhan</div>
+      </div>
+      <div class="card-body">
+        <div class="fg">
+          <label class="fl">Ho ten</label>
+          <input class="fc" value="" id="profile-name-ro" readonly>
+        </div>
+        <div class="fg">
+          <label class="fl">Chuc vu</label>
+          <input class="fc" value="" id="profile-role-ro" readonly>
+        </div>
+        <div class="fg">
+          <label class="fl">Ca lam viec</label>
+          <input class="fc" value="" id="profile-shift-ro" readonly>
+        </div>
+        <div class="fg">
+          <label class="fl">So dien thoai</label>
+          <div style="display:flex;gap:8px;align-items:center">
+            <input class="fc" id="profile-phone-ro" style="flex:1" readonly placeholder="Chua cap nhat">
+            <button class="btn btn-outline btn-sm" onclick="openEditPhone()">
+              <i class="fa-solid fa-pen"></i> Sua
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PIN hint -->
+    <div class="card">
+      <div class="card-hd">
+        <div class="card-title"><i class="fa-solid fa-key c-caramel"></i> PIN Dang Nhap</div>
+      </div>
+      <div class="card-body">
+        <p style="font-size:13px;color:var(--mid);line-height:1.7">
+          PIN cua ban la <b>4 so cuoi so dien thoai</b>.<br>
+          Vi du: SDT 0901 234 <b>567</b> → PIN <b>4567</b><br>
+          Neu chua co SDT, PIN mac dinh la <b>1234</b>.
+        </p>
+      </div>
+    </div>
+
+    <!-- Logout -->
+    <button class="btn btn-danger btn-full" style="margin-top:6px" onclick="doLogout()">
+      <i class="fa-solid fa-right-from-bracket"></i> Dang xuat
+    </button>
+
+    <div style="text-align:center;margin-top:16px;font-size:11px;color:var(--muted)">
+      Brew House POS &nbsp;·&nbsp; Trang nhan vien
+    </div>
+
+  </div><!-- /profile -->
+
+</main>
+
+<!-- ══════════════════════ CART STICKY ══════════════════════ -->
+<div class="cart-sticky hidden" id="cart-sticky">
+  <div class="cart-sticky-info">
+    <div class="cart-sticky-count" id="cart-sticky-count">0 mon</div>
+    <div class="cart-sticky-total" id="cart-sticky-total">0d</div>
+  </div>
+  <button class="cart-sticky-btn" onclick="StaffCart.openSheet()">
+    <i class="fa-solid fa-basket-shopping"></i> Xem gio
+  </button>
+</div>
+
+<!-- ══════════════════════ BOTTOM NAV ══════════════════════ -->
+<nav class="bottom-nav">
+  <button class="nav-btn active" data-page="order">
+    <i class="fa-solid fa-plus-circle"></i>
+    Tao don
+  </button>
+  <button class="nav-btn" data-page="menu">
+    <i class="fa-solid fa-book-open"></i>
+    Thuc don
+  </button>
+  <button class="nav-btn" data-page="orders" style="position:relative">
+    <i class="fa-solid fa-receipt"></i>
+    <span class="nav-badge" id="nav-badge-orders" style="display:none">0</span>
+    Don hang
+  </button>
+  <button class="nav-btn" data-page="profile">
+    <i class="fa-solid fa-circle-user"></i>
+    Toi
+  </button>
+</nav>
+
+<!-- ══════════════════════ SHEET: GIỎ HÀNG ══════════════════════ -->
+<div class="modal-bg" id="sheet-cart">
+  <div class="sheet">
+    <div class="sheet-handle"></div>
+    <div class="sheet-hd">
+      <div class="sheet-title">
+        <i class="fa-solid fa-basket-shopping c-caramel"></i> Gio hang
+        <span style="font-size:12px;font-weight:400;color:var(--muted)" id="cart-table-label"> · Take-away</span>
+      </div>
+      <button class="sheet-close" onclick="Modal.close('sheet-cart')">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+    <div class="sheet-body" id="cart-sheet-body">
+      <div class="empty"><i class="fa-solid fa-basket-shopping"></i><p>Chua co mon</p></div>
+    </div>
+    <div class="sheet-foot">
+      <!-- Discount -->
+      <div class="disc-row">
+        <input type="text" class="fc" id="cart-disc-code" placeholder="Ma giam gia..." style="flex:1;font-size:13px;padding:9px 12px">
+        <button class="btn btn-outline btn-sm" onclick="StaffCart.applyDiscount()">
+          <i class="fa-solid fa-tag"></i>
+        </button>
+      </div>
+      <div class="sum-row"><span>Tam tinh:</span><span id="cart-sub">0d</span></div>
+      <div class="sum-row" style="color:var(--green)"><span>Giam gia:</span><span id="cart-disc-amt">—</span></div>
+      <div class="sum-row" style="font-size:15px">
+        <span class="fw-600">Tong cong:</span>
+        <span class="sum-total" id="cart-total">0d</span>
+      </div>
+      <div class="divider"></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+        <button class="btn btn-outline" onclick="StaffCart.sendToBar()">
+          <i class="fa-solid fa-paper-plane"></i> Gui pha che
+        </button>
+        <button class="btn btn-primary" onclick="StaffCart.create()">
+          <i class="fa-solid fa-check"></i> Tao don
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════ MODAL: SỬA SĐT ══════════════════════ -->
+<div class="modal-bg" id="modal-edit-phone">
+  <div class="modal">
+    <div class="modal-hd">
+      <div class="modal-title">Cap nhat so dien thoai</div>
+      <button class="modal-x" onclick="Modal.close('modal-edit-phone')">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+    <div class="modal-bd">
+      <div class="fg">
+        <label class="fl">So dien thoai moi</label>
+        <input type="tel" class="fc" id="profile-phone" placeholder="0912 345 678">
+      </div>
+      <p style="font-size:12px;color:var(--muted);margin-top:4px">
+        PIN moi se la 4 so cuoi cua SDT nay.
+      </p>
+    </div>
+    <div class="modal-ft">
+      <button class="btn btn-outline" onclick="Modal.close('modal-edit-phone')">Huy</button>
+      <button class="btn btn-primary" onclick="savePhone()">
+        <i class="fa-solid fa-floppy-disk"></i> Luu
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div id="toast-wrap" class="toast-wrap"></div>
+
+<!-- Scripts: data.js trước, staff-app.js sau -->
+<script src="data.js"></script>
+<script src="staff-app.js"></script>
+</body>
+</html>

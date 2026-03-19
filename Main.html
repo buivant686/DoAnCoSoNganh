@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brew House — Đăng Nhập</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lora:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="mainstyle.css">
+</head>
+<body>
+
+<div class="auth-box">
+
+  <div class="logo"><i class="fa-solid fa-mug-hot"></i></div>
+  <h2 class="title">Brew House</h2>
+
+  <!-- Chọn vai trò -->
+  <div class="role-switcher">
+    <button class="role-btn active" id="btn-manager" onclick="switchRole('manager')">
+      <i class="fa-solid fa-shield-halved"></i> Quản lý
+    </button>
+    <button class="role-btn" id="btn-staff" onclick="switchRole('staff')">
+      <i class="fa-solid fa-user"></i> Nhân viên
+    </button>
+  </div>
+
+  <!-- ══ PANEL: QUẢN LÝ ══ -->
+  <div class="panel active" id="panel-manager">
+    <div class="panel-sub">Đăng nhập tài khoản quản lý</div>
+
+    <input type="text"     id="username" class="input" placeholder="Tên đăng nhập">
+    <input type="password" id="password" class="input" placeholder="Mật khẩu">
+
+    <button class="btn" onclick="handleManagerAuth()">
+      <i class="fa-solid fa-right-to-bracket"></i> Đăng nhập
+    </button>
+
+    <div class="switch" onclick="toggleRegister()">
+      Chưa có tài khoản? <span id="switch-label">Đăng ký</span>
+    </div>
+  </div>
+
+  <!-- ══ PANEL: NHÂN VIÊN ══ -->
+  <div class="panel" id="panel-staff">
+    <div class="panel-sub">Chọn tên của bạn</div>
+
+    <select id="staff-select" class="input">
+      <option value="">-- Chọn nhân viên --</option>
+    </select>
+
+    <div class="pin-label">Nhập PIN · 4 số cuối SĐT</div>
+
+    <div class="pin-dots">
+      <div class="pin-dot" id="pd-0"></div>
+      <div class="pin-dot" id="pd-1"></div>
+      <div class="pin-dot" id="pd-2"></div>
+      <div class="pin-dot" id="pd-3"></div>
+    </div>
+
+    <div class="numpad">
+      <button class="numpad-btn" onclick="pinPress(1)">1</button>
+      <button class="numpad-btn" onclick="pinPress(2)">2</button>
+      <button class="numpad-btn" onclick="pinPress(3)">3</button>
+      <button class="numpad-btn" onclick="pinPress(4)">4</button>
+      <button class="numpad-btn" onclick="pinPress(5)">5</button>
+      <button class="numpad-btn" onclick="pinPress(6)">6</button>
+      <button class="numpad-btn" onclick="pinPress(7)">7</button>
+      <button class="numpad-btn" onclick="pinPress(8)">8</button>
+      <button class="numpad-btn" onclick="pinPress(9)">9</button>
+      <button class="numpad-btn del" onclick="pinDel()"><i class="fa-solid fa-delete-left"></i></button>
+      <button class="numpad-btn"    onclick="pinPress(0)">0</button>
+      <button class="numpad-btn enter" onclick="pinSubmit()"><i class="fa-solid fa-arrow-right"></i></button>
+    </div>
+
+    <div class="error-msg" id="pin-error"></div>
+  </div>
+
+</div>
+
+<script src="data.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
